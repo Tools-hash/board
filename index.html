@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>The Board | Séance Ritual</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="spiritCanvas"></canvas>
+<div id="presenceOverlay"></div>
+
+<div id="ritualScreen">
+  <div class="ritual-particles" id="ritualParticles"></div>
+  <div class="ritual-symbol">🕯</div>
+  <div class="ritual-title">The Board</div>
+  <div class="ritual-sub">Séance · Spirit Communication</div>
+  <div class="ritual-verse">
+    "Through the veil between worlds,<br>
+    the spirits seek to speak.<br>
+    Light the candles. Still your breath.<br>
+    Open the channel."
+  </div>
+  <button class="ritual-btn" id="openRitualBtn">MULAI RITUAL</button>
+</div>
+
+<div id="warnScreen">
+  <div class="warn-scroll">
+    <div class="warn-heading">⸻ PENCEGAHAN RITUAL ⸻</div>
+    <div class="warn-text">Jangan gunakan papan ini di tempat yang baru saja terjadi kematian atau masa berkabung.</div>
+    <div class="warn-text">Jangan pernah meminta bukti keberadaan dari roh — ia mungkin akan mengabulkannya dengan cara yang tidak dapat Anda batalkan.</div>
+    <div class="warn-text">Jika planchette bergerak ke sudut-sudut, segera tutup sesi tersebut.</div>
+    <div class="warn-text">Beberapa entitas yang merespons bukanlah entitas yang Anda panggil.</div>
+    <div class="warn-text">Selalu ucapkan SELAMAT TINGGAL sebelum pergi — saluran komunikasi yang terbuka adalah undangan.</div>
+    <div class="warn-text">Bertanyalah dalam Hati sebelum menekan tombol "ASK THE SPIRIT".</div>
+    <div class="warn-text">Ini hanyalah sebagai permainan tujuan fiktif belaka, semua hal dilakukan oleh sistem BUKAN ASLI.</div>
+    <div class="warn-rule"></div>
+    <div style="font-family:'Crimson Text',serif;font-style:italic;font-size:12px;color:#5a3a22;text-align:center;margin-bottom:16px;">
+        Pengembang Sistem Papan Ouija : Stefanus, Putra dan Josi
+    </div>
+    <button class="warn-accept" id="warnAcceptBtn">AKU SIAP — MASUK KE PAPAN</button>
+  </div>
+</div>
+
+<div id="seanceScreen">
+
+  <div class="candles-row">
+    <div class="candle-wrap">
+      <div class="candle-glow-ring"></div>
+      <div class="candle-flame"></div>
+      <div class="candle-body"><div class="candle-drip"></div></div>
+    </div>
+    <div class="candle-wrap">
+      <div class="candle-glow-ring"></div>
+      <div class="candle-flame"></div>
+      <div class="candle-body"><div class="candle-drip"></div></div>
+    </div>
+  </div>
+
+  <div class="board-outer">
+    <div class="board" id="theBoard">
+
+      <span class="board-corner bc-tl">✦</span>
+      <span class="board-corner bc-tr">✦</span>
+      <span class="board-corner bc-bl">✦</span>
+      <span class="board-corner bc-br">✦</span>
+
+      <div class="board-top">
+        <div class="yn-word">YES</div>
+        <div class="board-emblem">☽</div>
+        <div style="font-family:'UnifrakturMaguntia',cursive;font-size:clamp(10px,3vw,18px);color:#6a4a2288;letter-spacing:2px;">Ouija</div>
+        <div class="board-emblem">☀</div>
+        <div class="yn-word">NO</div>
+      </div>
+
+      <div class="letter-rows" id="letterRows"></div>
+
+      <div class="number-row" id="numberRow"></div>
+
+      <div class="board-bottom">
+        <div class="goodbye-word">Goodbye</div>
+      </div>
+
+    </div>
+
+    <div id="planchette">
+      <svg viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 4 C48 4 60 18 60 32 C60 50 44 68 32 72 C20 68 4 50 4 32 C4 18 16 4 32 4Z"
+          fill="url(#pGrad)" stroke="url(#pStroke)" stroke-width="1.5"/>
+        <ellipse cx="32" cy="30" rx="8" ry="6"
+          fill="none" stroke="rgba(167,139,250,0.6)" stroke-width="1.2"/>
+        <ellipse cx="32" cy="30" rx="4" ry="3"
+          fill="rgba(167,139,250,0.15)"/>
+        <circle cx="20" cy="52" r="3" fill="rgba(100,70,40,0.8)"/>
+        <circle cx="44" cy="52" r="3" fill="rgba(100,70,40,0.8)"/>
+        <circle cx="32" cy="62" r="3" fill="rgba(100,70,40,0.8)"/>
+        <path d="M24 20 Q32 16 40 20" stroke="rgba(200,146,42,0.3)" stroke-width="0.8" fill="none"/>
+        <defs>
+          <radialGradient id="pGrad" cx="40%" cy="30%">
+            <stop offset="0%" stop-color="#5a3a1a"/>
+            <stop offset="60%" stop-color="#3a2010"/>
+            <stop offset="100%" stop-color="#2a1508"/>
+          </radialGradient>
+          <linearGradient id="pStroke" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="rgba(200,146,42,0.8)"/>
+            <stop offset="50%" stop-color="rgba(167,139,250,0.5)"/>
+            <stop offset="100%" stop-color="rgba(200,146,42,0.4)"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+  </div>
+
+  <div class="message-area">
+    <div class="msg-frame">
+      <div class="msg-label">SPIRIT SPEAKS</div>
+      <div class="msg-text" id="msgText">
+        <span id="msgContent"></span><span class="msg-cursor" id="msgCursor"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="control-area">
+    <div class="status-bar">
+      <div class="status-dot"></div>
+      <span id="sessionStatus">CHANNEL OPEN</span>
+    </div>
+    <button class="ctrl-btn" id="askBtn">✦ ASK THE SPIRITS</button>
+    <button class="ctrl-btn danger" id="goodbyeBtn">GOODBYE</button>
+  </div>
+
+</div>
+
+    <script src="main.js"></script>
+</body>
+</html>
